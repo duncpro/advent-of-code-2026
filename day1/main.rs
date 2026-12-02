@@ -19,6 +19,21 @@ fn main() -> anyhow::Result<()> {
 
     let mut heap = std::collections::BinaryHeap::<HeapItem>::new();
 
+    for (id, freq) in &freq_table {
+        heap.push(HeapItem { id: *id, freq: *freq });
+        while heap.len() > 3 {
+            heap.pop();
+        }
+    } 
+
+    let mut product = 1u64;
+
+    for item in heap {
+        product *= item.id;
+    }
+
+    println!("{}", product);
+
     Ok(())
 }
 

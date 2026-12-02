@@ -1,1 +1,10 @@
 bazel_dep(name = "rules_rust", version = "0.75.0")
+
+crate = use_extension(
+    "@rules_rust//crate_universe:extensions.bzl", "crate")
+
+crate.spec(package = "anyhow", version = "1.0.105")
+
+crate.from_specs()
+
+use_repo(crate, "crates")

@@ -17,5 +17,33 @@ fn main() -> anyhow::Result<()> {
         buf.clear();
     }
 
+    let mut heap = std::collections::BinaryHeap::<HeapItem>::new();
+
     Ok(())
 }
+
+#[derive(Clone, Copy)]
+struct HeapItem {
+    id: u64,
+    freq: u64
+}
+
+impl Ord for HeapItem {
+    fn cmp(&self, other: &HeapItem) -> std::cmp::Ordering {
+        self.freq.cmp(&other.freq).reverse()
+    }
+}
+
+impl PartialOrd for HeapItem {
+    fn partial_cmp(&self, other: &HeapItem) -> Option<std::cmp::Ordering> {
+        Some(self.freq.partial_cmp(&other.freq)?.reverse())
+    }
+}
+
+impl std::cmp::PartialEq for HeapItem {
+    fn eq(&self, other: &HeapItem) -> bool {
+        self.freq == other.freq
+    }
+}
+
+impl std::cmp::Eq for HeapItem {}

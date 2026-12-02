@@ -5,5 +5,8 @@ rust_binary(
     srcs = ["main.rs"],
     deps = [
         "@crates//:anyhow"
+    ],
+    data = [
+        "input.txt"
     ]
 )

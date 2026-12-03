@@ -35,3 +35,7 @@ Then we sum those two numbers together.
 
 If we do it this way, have a constant number of operations.
 No more O(m) search per entry. So we end up with runtime omplexity O(n).
+
+Can we do even better than this?
+
+No I don't think so.
